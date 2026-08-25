@@ -1,0 +1,5 @@
+export { authAPI } from './auth'
+export { lawyersAPI } from './lawyers'
+export { knowledgeAPI } from './knowledge'
+export { documentsAPI } from './documents'
+export { notificationsAPI } from './notifications'

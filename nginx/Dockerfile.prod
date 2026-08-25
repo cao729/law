@@ -1,0 +1,30 @@
+# ============================================
+# 生产环境 Nginx 镜像
+# 阶段 1: 编译前端 → 阶段 2: Nginx 托管静态文件 + API 反代
+# ============================================
+
+# ---------- 阶段 1: 前端构建 ----------
+FROM node:24-alpine AS frontend-build
+
+WORKDIR /app
+
+# 先复制依赖文件，利用 Docker 缓存层
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --registry=https://registry.npmmirror.com
+
+# 复制前端源码并构建
+COPY frontend/ ./
+RUN npm run build
+
+# ---------- 阶段 2: Nginx 运行时 ----------
+FROM nginx:alpine
+
+# 从构建阶段复制编译好的静态文件
+COPY --from=frontend-build /app/dist /usr/share/nginx/html
+
+# 使用生产环境 Nginx 配置
+COPY nginx/nginx.prod.conf /etc/nginx/nginx.conf
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

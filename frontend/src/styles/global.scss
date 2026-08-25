@@ -1,0 +1,276 @@
+// Global SCSS — LawCloud 律智云
+@use "@/styles/_variables.scss" as *;
+
+// ═══════════════════════════════════════════
+// Page Container
+// ═══════════════════════════════════════════
+.page-container {
+  padding: $spacing-lg $spacing-xl;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+// ═══════════════════════════════════════════
+// Utility Classes
+// ═══════════════════════════════════════════
+.card-hover {
+  transition: all 0.25s ease;
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verified-badge {
+  color: $primary-color;
+  font-size: 16px;
+}
+
+// ═══════════════════════════════════════════
+// Element Plus Global Overrides
+// ═══════════════════════════════════════════
+
+// Primary button → gold
+:root {
+  --el-color-primary: #b8963e;
+  --el-color-primary-light-3: #d4b96a;
+  --el-color-primary-light-5: #e0cc8a;
+  --el-color-primary-light-7: #ede0b2;
+  --el-color-primary-light-8: #f3ebd0;
+  --el-color-primary-light-9: #faf5e8;
+  --el-color-primary-dark-2: #8a6d2e;
+  --el-color-success: #2f9e44;
+  --el-color-warning: #e67700;
+  --el-color-danger: #e03131;
+  --el-color-info: #4c6ef5;
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+  --el-border-radius-round: 20px;
+  --el-box-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --el-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+// Card — floated above dark background
+.el-card {
+  border-radius: $radius-md !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  background: rgba(255,255,255,0.92) !important;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.06),
+    0 4px 16px rgba(0,0,0,0.04) !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.08),
+      0 8px 24px rgba(0,0,0,0.06) !important;
+  }
+
+  .el-card__header {
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+    padding: $spacing-md $spacing-lg !important;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  .el-card__body {
+    padding: $spacing-lg !important;
+  }
+}
+
+// Table enhancement
+.el-table {
+  --el-table-border-color: #{$border-light};
+  border-radius: $radius-md;
+
+  th.el-table__cell {
+    background: #fafbfc !important;
+    color: $text-secondary;
+    font-weight: 600;
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Tag enhancement
+.el-tag {
+  border-radius: $radius-sm;
+  font-weight: 500;
+}
+
+// Dialog enhancement
+.el-dialog {
+  border-radius: $radius-lg !important;
+  box-shadow: $shadow-lg !important;
+
+  .el-dialog__header {
+    padding: $spacing-lg $spacing-lg $spacing-md;
+    border-bottom: 1px solid $border-light;
+    font-weight: 600;
+  }
+}
+
+// Menu (dark sidebar) enhancement
+.el-menu--vertical,
+.el-menu {
+  .el-menu-item {
+    border-radius: $radius-sm;
+    margin: 2px $spacing-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: $bg-sidebar-hover !important;
+    }
+  }
+}
+
+// Input enhancement
+.el-input__wrapper {
+  border-radius: $radius-sm !important;
+  box-shadow: none !important;
+  border: 1px solid $border-color;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $primary-light;
+  }
+}
+
+.el-input.is-focus .el-input__wrapper {
+  border-color: $primary-color !important;
+  box-shadow: 0 0 0 1px $primary-color inset !important;
+}
+
+// Button enhancement
+.el-button--primary {
+  background: $primary-color !important;
+  border-color: $primary-color !important;
+
+  &:hover {
+    background: $primary-dark !important;
+    border-color: $primary-dark !important;
+  }
+}
+
+// Page header
+.el-page-header {
+  .el-page-header__content {
+    font-weight: 600;
+    font-size: $font-size-lg;
+  }
+}
+
+// Pagination
+.el-pagination {
+  .el-pager li.is-active {
+    background: $primary-color !important;
+  }
+}
+
+// Tabs
+.el-tabs__active-bar {
+  background: $accent-gradient !important;
+  height: 2px !important;
+}
+
+.el-tabs__item.is-active {
+  color: $primary-color !important;
+  font-weight: 600;
+}
+
+// Select dropdown
+.el-select-dropdown__item.selected {
+  color: $primary-color !important;
+  font-weight: 600;
+}
+
+// Badge
+.el-badge__content {
+  background: $danger-color !important;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: $text-primary;
+  background:
+    linear-gradient(180deg, #f7f8fb 0%, #edf1f7 100%);
+  font-family: var(--el-font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(184, 150, 62, 0.22);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 92, 122, 0.24);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 92, 122, 0.38);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.el-button {
+  font-weight: 600;
+}
+
+.el-button--primary {
+  box-shadow: 0 8px 20px rgba(184, 150, 62, 0.18);
+}
+
+.el-card {
+  overflow: hidden;
+}
+
+.el-empty {
+  --el-empty-fill-color-0: #f8f9fc;
+  --el-empty-fill-color-1: #f1f3f8;
+  --el-empty-fill-color-2: #e8ebf2;
+  --el-empty-fill-color-3: #dfe3ec;
+}

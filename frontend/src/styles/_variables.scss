@@ -1,0 +1,79 @@
+// LawCloud Design System — 智能律政 · 深邃专业
+// Injected automatically into every component via vite.config.ts
+
+// ═══════════════════════════════════════════
+// Brand Colors — 金色正义 + 深蓝智慧
+// ═══════════════════════════════════════════
+$primary-color: #b8963e;        // 律政金 — 主要操作、高亮
+$primary-light: #d4b96a;        // 金色浅变
+$primary-dark: #8a6d2e;         // 金色深变
+$accent-color: #4c6ef5;         // 智慧蓝 — AI/链接
+$accent-light: #748ffc;
+$accent-gradient: linear-gradient(135deg, #4c6ef5 0%, #7950f2 100%);
+
+// Functional colors
+$success-color: #2f9e44;
+$warning-color: #e67700;
+$danger-color: #e03131;
+$info-color: #4c6ef5;
+
+// ═══════════════════════════════════════════
+// Neutral Colors — 深邃暗色系
+// ═══════════════════════════════════════════
+$text-primary: #1e1e2e;
+$text-secondary: #5c5c7a;
+$text-disabled: #9a9ab0;
+$border-color: #e2e4eb;
+$border-light: #eef0f5;
+$bg-light: #f6f7fa;
+$bg-page: #edf0f5;
+$bg-white: #ffffff;
+$bg-sidebar: #0b1120;           // 侧边栏深邃底色
+$bg-sidebar-hover: #161e30;     // 侧边栏hover
+
+// ═══════════════════════════════════════════
+// Spacing
+// ═══════════════════════════════════════════
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// ═══════════════════════════════════════════
+// Border Radius
+// ═══════════════════════════════════════════
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// ═══════════════════════════════════════════
+// Shadows — 柔光层次
+// ═══════════════════════════════════════════
+$shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+$shadow-gold: 0 0 24px rgba(184, 150, 62, 0.18);    // 金色辉光
+$shadow-accent: 0 0 24px rgba(76, 110, 245, 0.15);  // 蓝色辉光
+
+// ═══════════════════════════════════════════
+// Layout
+// ═══════════════════════════════════════════
+$header-height: 60px;
+$sidebar-width: 240px;
+
+// ═══════════════════════════════════════════
+// Typography
+// ═══════════════════════════════════════════
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-size-xs: 11px;
+$font-size-sm: 12.5px;
+$font-size-base: 14px;
+$font-size-md: 15px;
+$font-size-lg: 18px;
+$font-size-xl: 22px;
+$font-size-xxl: 28px;

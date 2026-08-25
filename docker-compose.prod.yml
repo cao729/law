@@ -1,0 +1,62 @@
+# ============================================
+# 生产环境覆盖配置
+# 使用方式: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# ============================================
+
+services:
+  # ========== Infrastructure ==========
+
+  mysql:
+    # 生产环境不暴露端口到宿主机，仅 Docker 内网访问
+    ports: []
+
+  redis:
+    ports: []
+
+  elasticsearch:
+    ports: []
+
+  rabbitmq:
+    # 生产环境不对外暴露，需要管理界面时用 SSH 隧道
+    ports: []
+
+  # ========== Application ==========
+
+  backend:
+    ports: []
+    # 移除代码挂载，使用镜像内构建的代码（不可变部署）
+    volumes:
+      - backend_uploads:/app/uploads
+    environment:
+      DEBUG: "False"
+      ENVIRONMENT: "production"
+    # 生产模式：去掉 --reload 热重载
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  celery-worker:
+    # 移除代码挂载
+    volumes: []
+    environment:
+      DEBUG: "False"
+
+  celery-beat:
+    volumes: []
+    environment:
+      DEBUG: "False"
+
+  # 生产环境不使用 Vite dev server，前端由 nginx 直接托管静态文件
+  frontend:
+    profiles:
+      - dev-only
+
+  nginx:
+    # 使用自定义镜像：多阶段构建，包含编译后的前端静态文件
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile.prod
+    image: lawcloud-nginx:prod
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes: []
